@@ -1,4 +1,5 @@
 from urllib.parse import urlparse
+import os
 import streamlit as st
 from agent import run_research
 
@@ -9,7 +10,7 @@ st.set_page_config(
     page_title="NEXUS — Research Engine • Rajarshi Yadav",
     page_icon="⚡",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="auto"
 )
 
 # --------------------------------------------------
@@ -44,7 +45,7 @@ st.markdown("""
 header[data-testid="stHeader"] {
     background-color: var(--bg-main) !important;
 }
-#MainMenu, footer, [data-testid="stToolbar"] {
+#MainMenu, footer, [data-testid="stToolbarActions"], [data-testid="stAppDeployButton"] {
     visibility: hidden !important;
 }
 
@@ -365,6 +366,36 @@ div[data-testid="stDownloadButton"] > button:hover {
 hr {
     border-color: var(--border-color) !important;
 }
+/* Keep the sidebar open button visible on phones and tablets */
+[data-testid="stExpandSidebarButton"],
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="collapsedControl"] {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+[data-testid="stExpandSidebarButton"] *,
+[data-testid="stSidebarCollapsedControl"] * {
+    visibility: visible !important;
+    color: var(--text-main) !important;
+}
+
+/* Tablets and phones */
+@media (max-width: 1024px) {
+    .block-container {
+        padding: 4.5rem 1rem 2rem !important;
+    }
+    .brand-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.1rem;
+    }
+    .brand-title { font-size: 1.45rem; }
+    .status-badge {
+        white-space: normal;
+        max-width: 100%;
+    }
+    [data-testid="InputInstructions"] { display: none; }
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -405,7 +436,7 @@ with st.sidebar:
     st.markdown('<div class="section-tag">Model Routing</div>', unsafe_allow_html=True)
     provider = st.selectbox(
         "Inference Backend",
-        ["ollama", "gemini"],
+        ["gemini"] if os.getenv("RENDER") else ["ollama", "gemini"],
         label_visibility="collapsed",
         format_func=lambda x: (
             "Ollama · Local Inference" if x == "ollama"
