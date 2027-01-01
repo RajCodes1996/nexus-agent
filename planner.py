@@ -23,9 +23,6 @@ def create_research_plan(topic: str) -> ResearchPlan:
     questions = [
         f"What is {topic}?",
         f"What are the latest developments in {topic}?",
-        f"What are the practical applications of {topic}?",
-        f"What are the advantages and limitations of {topic}?",
-        f"What is the future scope of {topic}?"
     ]
 
     sections = [

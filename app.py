@@ -528,6 +528,25 @@ if not st.session_state.research_result:
 # --------------------------------------------------
 # EXECUTION FLOW
 # --------------------------------------------------
+MAX_SEARCHES = 3
+
+
+@st.cache_resource
+def search_counts() -> dict:
+    return {}  # shared by all visitors, cleared when the server restarts
+
+
+if submitted and topic.strip() and os.getenv("RENDER"):
+    forwarded = st.context.headers.get("X-Forwarded-For", "")
+    visitor = forwarded.split(",")[0].strip() or "unknown"
+    counts = search_counts()
+    if counts.get(visitor, 0) >= MAX_SEARCHES:
+        st.warning(f"You have used all {MAX_SEARCHES} free searches.")
+        submitted = False
+    else:
+        counts[visitor] = counts.get(visitor, 0) + 1
+        st.toast(f"Searches left: {MAX_SEARCHES - counts[visitor]}")
+
 if submitted:
     if not topic.strip():
         st.warning("Enter a research topic to initialize the agent.")

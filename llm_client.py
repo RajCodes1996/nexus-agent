@@ -25,7 +25,7 @@ def _gemini_generate(prompt: str) -> str:
     client = _get_gemini()
     model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
-    base = {"max_output_tokens": 1500, "temperature": 0.3}
+    base = {"max_output_tokens": 500, "temperature": 0.3}
 
     # Try with thinking disabled (fast); fall back if the model rejects it.
     try:
